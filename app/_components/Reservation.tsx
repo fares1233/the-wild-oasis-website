@@ -4,6 +4,8 @@ import {
 } from "@/public/_lib/data-service";
 import DateSelector from "./DateSelector";
 import ReservationForm from "./ReservationForm";
+import { auth } from "@/public/_lib/auth";
+import LoginMessage from "./LoginMessage";
 
 type ReservationProps = {
   cabin: {
@@ -18,6 +20,8 @@ async function Reservation({ cabin }: ReservationProps) {
     getBookedDatesByCabinId(cabin.id),
   ]);
 
+  const session = await auth();
+
   return (
     <div className="grid grid-cols-2 border border-primary-800 min-h-100">
       <DateSelector
@@ -25,7 +29,14 @@ async function Reservation({ cabin }: ReservationProps) {
         bookedDates={bookedDates}
         cabin={cabin}
       />
-      <ReservationForm cabin={cabin} />
+      {session?.user?.name ? (
+        <ReservationForm
+          cabin={cabin}
+          user={{ name: session.user.name, image:session.user.image }}
+        />
+      ) : (
+        <LoginMessage />
+      )}
     </div>
   );
 }
