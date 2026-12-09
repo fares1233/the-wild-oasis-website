@@ -1,4 +1,6 @@
 import ReservationCard from "@/app/_components/ReservationCard";
+import { auth } from "@/public/_lib/auth";
+import { getBookings } from "@/public/_lib/data-service";
 import Link from "next/link";
 
 export const metadata = {
@@ -11,11 +13,14 @@ type Booking = {
   startDate: string;
   endDate: string;
   totalPrice: number;
+  guestId: number,
+  
 };
 
-export default function Page() {
+export default async function Page() {
   // CHANGE
-  const bookings: Booking[] = [];
+  const session = await auth();
+  const bookings = await getBookings(session.user.guestId);
 
   return (
     <div>
