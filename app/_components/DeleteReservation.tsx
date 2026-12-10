@@ -1,6 +1,5 @@
 "use client";
 
-import { deleteReservation } from "@/public/_lib/actions";
 import { TrashIcon } from "@heroicons/react/24/solid";
 import { useTransition } from "react";
 import SpinnerMini from "./SpinnerMini";
@@ -9,12 +8,12 @@ type deleteReservationProps = {
   bookingId: number;
 };
 
-function DeleteReservation({ bookingId }: deleteReservationProps) {
+function DeleteReservation({ bookingId, onDelete }) {
   const [isPending, startTransition] = useTransition();
 
   function handleDelete() {
     if (confirm("Are you sure you want to delete this reservation"))
-      startTransition(() => deleteReservation(bookingId));
+      startTransition(() => onDelete(bookingId));
   }
 
   return (
