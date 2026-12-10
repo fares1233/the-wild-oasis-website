@@ -33,32 +33,72 @@ export async function updateGuest(formData: FormData) {
   revalidatePath("/account/profile");
 }
 
-export async function updateReservation(formData: FormData) {
+export async function createBooking(bookingData, formData: FormData) {
   const session = await auth();
   if (!session) throw new Error("you must be logged in");
 
-  const id = Number(formData.get("id"));
+  // Object.entries(formData.entries());
+
+  const newBooking = {
+    ...bookingData,
+    guestId: session.user.guestId,
+    numGuests: Number(formData.get("numGuests")),
+    observations: String(formData.get("observations").slice(0, 1000)),
+    extrasPrice: 0,
+    totalPrice: bookingData.cabinPrice,
+    isPaid: false,
+    hasBreakfast: false,
+    status: "unconfirmed",
+  };
+
+  const { error } = await supabase.from("bookings").insert([newBooking]);
+
+  if (error) {
+    throw new Error("Booking could not be created");
+  }
+
+  revalidatePath(`/cabins/${bookingData.cabinId}`);
+
+  redirect("/cabins/thankyou");
+}
+
+export async function updateReservation(formData: FormData) {
+  // authentication
+  const session = await auth();
+  if (!session) throw new Error("you must be logged in");
+
+  const reservationId = Number(formData.get("reservationId"));
   const numGuests = Number(formData.get("numGuests"));
-  const guestId = Number(formData.get("guestId"));
-  const observations = String(formData.get("observations"));
+  const observations = String(formData.get("observations").slice(0, 1000));
 
-  if (guestId !== session.user.guestId)
-    throw new Error("You are not allowed to update this booking");
+  // authorization
+  const guestBookinks = await getBookings(session.user.guestId);
+  const guestBookingsIds = guestBookinks.map((booking) => booking.id);
 
+  if (!guestBookingsIds.includes(reservationId))
+    throw new Error("You are not allowed to delete this booking");
+
+  // building update data
   const updateData = { numGuests, observations };
 
+  // mutation
   const { error } = await supabase
     .from("bookings")
     .update(updateData)
-    .eq("id", id);
+    .eq("id", reservationId);
 
+  // error handling
   if (error) {
     throw new Error("Booking could not be updated");
   }
 
   revalidatePath("account/reservations");
+  revalidatePath(`account/reservations/edit/${reservationId}`);
+
   redirect("/account/reservations");
 }
+
+// reservationId is the samething as bookingId ///////////////////////////////
 
 export async function deleteReservation(bookingId: number) {
   const session = await auth();

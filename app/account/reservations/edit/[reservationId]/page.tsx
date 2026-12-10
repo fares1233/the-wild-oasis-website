@@ -17,9 +17,8 @@ export async function generateMetadata({ params }: PageProps) {
 export default async function Page({ params }: PageProps) {
   const { reservationId } = await params;
   const reservation = await getBooking(reservationId);
-  const { cabinId, id, guestId, observations, numGuests } = reservation;
+  const { cabinId, observations, numGuests } = reservation;
   const { maxCapacity } = await getCabin(cabinId);
-  console.log(reservation);
 
   return (
     <div>
@@ -27,9 +26,15 @@ export default async function Page({ params }: PageProps) {
         Edit Reservation #{reservationId}
       </h2>
 
-      <form action={updateReservation} className="bg-primary-900 py-8 px-12 text-lg flex gap-6 flex-col">
-        <input type="hidden" name="id" defaultValue={id} />
-        <input type="hidden" name="guestId" defaultValue={guestId} />
+      <form
+        action={updateReservation}
+        className="bg-primary-900 py-8 px-12 text-lg flex gap-6 flex-col"
+      >
+        <input
+          type="hidden"
+          name="reservationId"
+          defaultValue={reservationId}
+        />
         <div className="space-y-2">
           <label htmlFor="numGuests">How many guests?</label>
           <select
