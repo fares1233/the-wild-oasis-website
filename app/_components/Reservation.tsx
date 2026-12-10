@@ -11,6 +11,8 @@ type ReservationProps = {
   cabin: {
     id: number;
     maxCapacity: number;
+    regularPrice: number;
+    discount: number;
   };
 };
 
