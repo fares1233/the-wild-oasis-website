@@ -6,7 +6,7 @@ export default async function Navigation() {
 
   return (
     <nav className="z-10 text-xl">
-      <ul className="flex gap-16 items-center">
+      <ul className="flex gap-16 items-center max-md:gap-3 max-md:whitespace-nowrap max-md:text-base">
         <li>
           <Link
             href="/cabins"
@@ -27,7 +27,7 @@ export default async function Navigation() {
           {session?.user?.image ? (
             <Link
               href="/account"
-              className="hover:text-accent-400 transition-colors flex items-center gap-4"
+              className="hover:text-accent-400 transition-colors flex items-center gap-4 max-md:gap-2"
             >
               <img
                 src={session.user.image}
