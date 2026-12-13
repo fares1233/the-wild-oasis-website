@@ -25,7 +25,7 @@ async function Reservation({ cabin }: ReservationProps) {
   const session = await auth();
 
   return (
-    <div className="grid grid-cols-2 border border-primary-800 min-h-100">
+    <div className="grid grid-cols-2 border border-primary-800 min-h-100 max-md:grid-cols-1">
       <DateSelector
         settings={settings}
         bookedDates={bookedDates}

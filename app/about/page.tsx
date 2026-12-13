@@ -15,8 +15,8 @@ export default async function Page() {
    const cabinsNumber: number = (await getCabins()).length;
 
   return (
-    <div className="grid grid-cols-5 gap-x-24 gap-y-32 text-lg items-center">
-      <div className="col-span-3">
+    <div className="grid grid-cols-5 gap-x-24 gap-y-32 text-lg items-center max-md:grid-cols-1 max-md:gap-x-0 max-md:gap-y-12">
+      <div className="col-span-3 max-md:col-span-1">
         <h1 className="text-4xl mb-10 text-accent-400 font-medium">
           Welcome to The Wild Oasis
         </h1>
@@ -44,7 +44,7 @@ export default async function Page() {
       </div>
 
       {/* this is for the image to make it responsive when we can import it  */}
-      <div className="col-span-2">
+      <div className="col-span-2 max-md:col-span-1">
         <Image
           src={image1}
           alt="Family sitting around a fire pit in front of cabin"
@@ -53,7 +53,7 @@ export default async function Page() {
       </div>
 
       {/* this is for the image to make it responsive when we can not import it  */}
-      <div className="relative aspect-square col-span-2">
+      <div className="relative aspect-square col-span-2 max-md:order-4 max-md:col-span-1">
         <Image
           src="/about-2.jpg"
           className="object-cover"
@@ -62,12 +62,12 @@ export default async function Page() {
         />
       </div>
 
-      <div className="col-span-3">
-        <h1 className="text-4xl mb-10 text-accent-400 font-medium">
+      <div className="col-span-3 max-md:contents">
+        <h1 className="text-4xl mb-10 text-accent-400 font-medium max-md:order-3 max-md:mb-0">
           Managed by our family since 1962
         </h1>
 
-        <div className="space-y-8">
+        <div className="space-y-8 max-md:order-5">
           <p>
             Since 1962, The Wild Oasis has been a cherished family-run retreat.
             Started by our grandparents, this haven has been nurtured with love

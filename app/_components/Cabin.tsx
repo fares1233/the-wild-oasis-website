@@ -19,8 +19,8 @@ function Cabin({ cabin }: CabinProps) {
     cabin;
 
   return (
-    <div className="grid grid-cols-[3fr_4fr] gap-20 border border-primary-800 py-3 px-10 mb-24">
-      <div className="relative scale-[1.15] -translate-x-3">
+    <div className="grid grid-cols-[3fr_4fr] gap-20 border border-primary-800 py-3 px-10 mb-24 max-md:grid-cols-1 max-md:gap-6 max-md:px-0 max-md:py-0 max-md:mb-14">
+      <div className="relative scale-[1.15] -translate-x-3 max-md:aspect-[4/3] max-md:scale-100 max-md:translate-x-0">
         <Image
           src={image}
           fill
@@ -29,12 +29,12 @@ function Cabin({ cabin }: CabinProps) {
         />
       </div>
 
-      <div>
-        <h3 className="text-accent-100 font-black text-7xl mb-5 -translate-x-[254px] bg-primary-950 p-6 pb-1 w-[150%]">
+      <div className="max-md:px-5 max-md:pb-6">
+        <h3 className="text-accent-100 font-black text-7xl mb-5 -translate-x-[254px] bg-primary-950 p-6 pb-1 w-[150%] max-md:mb-4 max-md:w-full max-md:translate-x-0 max-md:p-0 max-md:text-5xl max-md:leading-tight">
           Cabin {name}
         </h3>
 
-        <p className="text-lg text-primary-300 mb-10">
+        <p className="text-lg text-primary-300 mb-10 max-md:mb-6">
           <TextExpander>{description}</TextExpander>
         </p>
 
